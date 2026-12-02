@@ -3,7 +3,7 @@
 import useSWR from "swr";
 import { Joke } from "@/models/interfaces";
 
-const URL = "https://jokes.pw.deisi.ulusofona.pt/api/jokes/";
+const URL = "@/api/route"
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 export default function FetchJokes() {
