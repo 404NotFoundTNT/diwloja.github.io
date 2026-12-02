@@ -70,29 +70,39 @@ export default function Contador() {
     "green";
 
   return (
-    <section>
+    <section className="bg-blue-100 text-gray-900 rounded-2xl p-6 max-w-md">
       <p style={{ color: cor, fontSize: "2rem" }}>
         Valor atual: {valor}
       </p>
+        <div className="flex gap-2 my-4">
+            <button
+                onClick={decrementar}
+                disabled={valor === MIN}
+                className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+                Decrementar
+            </button>
 
-      <button onClick={decrementar} disabled={valor === MIN}>
-        Decrementar
-      </button>
+            <button
+                onClick={incrementar}
+                disabled={valor === MAX}
+                className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+                Incrementar
+            </button>
 
-      <button onClick={incrementar} disabled={valor === MAX}>
-        Incrementar
-      </button>
+            <button
+                onClick={reset}
+                className="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-gray-800" >
+                Reset
+            </button>
+         </div>
 
-      <button onClick={reset}>
-        Reset
-      </button>
-
-      <h2>Histórico</h2>
-
-      <ul>
-        {historico.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
+        <h2 className="text-xl font-semibold mt-4">Histórico</h2>
+        <ul className="list-disc pl-6 mt-2">
+            {historico.map((item, index) => (
+            <li key={index}>{item}</li>
+            ))}
       </ul>
     </section>
   );
